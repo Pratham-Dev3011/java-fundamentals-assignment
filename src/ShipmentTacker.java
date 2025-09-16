@@ -11,15 +11,15 @@ public class ShipmentTacker {
         int choice;
         while (true) {
 
-            System.out.print("1. Add Shipment"+"\n"+"2. Update Status"+"\n"+"3. Print Shipments"+"\n"+"4. Exit"+"\n"+"enter your choice: ");
+            System.out.print("1. Add Shipment" + "\n" + "2. Update Status" + "\n" + "3. Print Shipments" + "\n" + "4.Delete shipment" +"\n"+"5. Exit" + "\n" + "enter your choice: ");
             choice = sc.nextInt();
             System.out.println(" ");
             sc.nextLine();
-            if (choice == 4) {
+            if (choice == 5) {
                 System.out.println("chose to exit");
                 break;
             }
-            if (choice > 4 || choice < 1) {
+            if (choice > 5 || choice < 1) {
                 System.out.println("Invalid choice");
                 continue;
             }
@@ -35,7 +35,7 @@ public class ShipmentTacker {
                     System.out.print("Status: ");
                     String status = sc.nextLine();
                     shipments.add(new shipment(id, recipient, status));
-                    System.out.println("Shipment added successfully!");
+                    System.out.println("Shipment added");
                     break;
 
                 case 2:
@@ -63,13 +63,29 @@ public class ShipmentTacker {
                         s.printShipment();
                     }
                     break;
+                case 4:
+                    System.out.println("deleting shipment");
+                    int delid = sc.nextInt();
+                    sc.nextLine();
+                    boolean found1 = false;
+                    for (shipment s : shipments) {
+                        if (s.getId() == delid) {
+                            found1 = true;
+
+                            shipments.remove(s);
+                            System.out.println("Shipment deleted!");
+
+                            break;
+                        }
+                    }
+                    if (!found1) {
+                        System.out.println("Shipment not found!");
+
+                    }
+
 
             }
 
-
-
-        }
-        sc.close();
+        }sc.close();
     }
 }
-
